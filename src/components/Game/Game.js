@@ -3,6 +3,7 @@ import React from "react";
 import { sample } from "../../utils";
 import { WORDS } from "../../data";
 import Guess from "../Guess";
+import GuessResults from "../GuessResults";
 
 // Pick a random word on every pageload.
 const answer = sample(WORDS);
@@ -10,9 +11,18 @@ const answer = sample(WORDS);
 console.info({ answer });
 
 function Game() {
+  const [guesses, setGuesses] = React.useState([]);
+
+  function handleGuess(guess) {
+    if (!guesses.includes(guess)) {
+      setGuesses((guesses) => [...guesses, guess]);
+    }
+  }
+
   return (
     <>
-      <Guess />
+      <GuessResults guesses={guesses} />
+      <Guess onGuess={handleGuess} />
     </>
   );
 }
