@@ -10,6 +10,8 @@ function Guess({ onGuess }) {
 
   function handleSubmit(e) {
     e.preventDefault();
+    if (guess.length < 5) return;
+
     console.log({ guess });
 
     if (onGuess) {
@@ -27,7 +29,7 @@ function Guess({ onGuess }) {
         title="Must be 5 characters"
         maxlength="5"
         value={guess}
-        pattern="\w{5}"
+        pattern="[a-zA-Z]{5}"
         onChange={handleChange}
       />
     </form>
