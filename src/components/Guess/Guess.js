@@ -1,6 +1,7 @@
 import React from "react";
+import { NUM_OF_LETTERS_ALLOWED } from "../../constants";
 
-function Guess({ onGuess }) {
+function Guess({ onGuess, isDisabled }) {
   const [guess, setGuess] = React.useState("");
 
   function handleChange(e) {
@@ -10,10 +11,10 @@ function Guess({ onGuess }) {
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (guess.length < 5) return;
 
-    console.log({ guess });
-
+    if (guess.length < NUM_OF_LETTERS_ALLOWED) {
+      return;
+    }
     if (onGuess) {
       onGuess(guess);
     }
@@ -22,14 +23,15 @@ function Guess({ onGuess }) {
 
   return (
     <form onSubmit={handleSubmit} className="guess-input-wrapper">
-      <label for="guess-input">Enter guess:</label>
+      <label htmlFor="guess-input">Enter guess:</label>
       <input
         id="guess-input"
         type="text"
-        title="Must be 5 characters"
-        maxlength="5"
+        title={`Must be ${NUM_OF_LETTERS_ALLOWED} characters`}
+        disabled={isDisabled}
+        maxLength={`${NUM_OF_LETTERS_ALLOWED}`}
         value={guess}
-        pattern="[a-zA-Z]{5}"
+        pattern={`[a-zA-Z]{${NUM_OF_LETTERS_ALLOWED}}`}
         onChange={handleChange}
       />
     </form>
