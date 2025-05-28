@@ -18,7 +18,7 @@ function Game() {
     if (
       !guesses.includes(guess) &&
       guess?.length === 5 &&
-      guesses.length <= NUM_OF_GUESSES_ALLOWED
+      guesses.length < NUM_OF_GUESSES_ALLOWED
     ) {
       setGuesses((guesses) => [...guesses, guess]);
     }
@@ -26,7 +26,7 @@ function Game() {
 
   return (
     <>
-      <GuessResults guesses={guesses} />
+      <GuessResults guesses={guesses} answer={answer} />
       <Guess onGuess={handleGuess} />
     </>
   );

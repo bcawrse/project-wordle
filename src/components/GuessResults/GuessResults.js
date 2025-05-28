@@ -1,15 +1,20 @@
 import { NUM_OF_GUESSES_ALLOWED } from "../../constants";
+import { checkGuess } from "../../game-helpers";
 
-function GuessResults({ guesses }) {
+function GuessResults({ guesses, answer = "" }) {
   const guessesLeftCount = NUM_OF_GUESSES_ALLOWED - guesses.length;
-  console.log({ guesses, guessesLeftCount });
+
+  const checkedGuesses = guesses.map((guess) =>
+    checkGuess(guess, answer).map((g) => ({ ...g, id: crypto.randomUUID() }))
+  );
+  console.log({ guesses, guessesLeftCount, checkedGuesses });
 
   return (
     <div className="guess-results">
-      {guesses.map((guess) => (
+      {checkedGuesses.map((guess) => (
         <p key={guess} className="guess">
-          {Array.from(guess).map((letter, index) => (
-            <span key={index} className="cell">
+          {Array.from(guess).map(({ letter, id, status }) => (
+            <span key={id} className={`cell ${status}`}>
               {letter}
             </span>
           ))}
